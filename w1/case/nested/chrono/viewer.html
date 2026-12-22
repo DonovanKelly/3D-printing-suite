@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>W1 · Motion tests</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#203d39;font:15px system-ui,sans-serif;--ink:#173d39;--mint:#18786d;--line:#d8dfd8}main{max-width:1540px;margin:auto;padding:24px 4vw 18px}
+header,nav,.flex,.scrub,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:clamp(26px,3vw,41px);font-weight:520;letter-spacing:-.05em;line-height:1.1;margin:5px 0}
+.tag{letter-spacing:.15em;text-transform:uppercase;font-weight:700;font-size:11px;color:#4b716a}
+select,button{font:inherit;cursor:pointer;background:white;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px;font-size:14px}
+button{font-weight:600}button:hover,select:hover{background:#e3eee8}button[aria-pressed=true],#play{background:var(--ink);color:white}
+nav{justify-content:start;gap:7px;flex-wrap:wrap;margin:20px 0 15px}nav button{border-radius:99px;padding:10px 17px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(335px,31%);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+section{display:flex;flex-direction:column;min-width:0;background:radial-gradient(ellipse at 48% 42%,#fff 0%,#f3f2eb 75%)}
+#stage{min-height:clamp(350px,53vh,720px);flex:1;position:relative}canvas{position:absolute;inset:0;height:100%;width:100%;cursor:grab;outline:none}canvas:active{cursor:grabbing}
+#status{position:absolute;left:22px;top:22px;font-size:13px;z-index:1;pointer-events:none;background:#ffffffd9;border-radius:8px;padding:8px 12px;font-weight:600}#reset{position:absolute;right:18px;top:16px;z-index:2;font-size:12px}
+.scrub{margin:0 18px 17px;padding:10px 14px;border-radius:15px;background:#fffc;border:1px solid #d5ddd7}
+#play{min-width:88px}input{flex:1;min-width:35px;accent-color:var(--mint);cursor:pointer}output{font-size:13px;font-variant-numeric:tabular-nums;min-width:68px;text-align:right}
+aside{padding:clamp(18px,2vw,34px);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+h2{font-weight:560;letter-spacing:-.035em;margin:6px 0 10px;font-size:clamp(22px,2.1vw,29px);line-height:1.15}
+p{margin:0 0 14px;line-height:1.48;font-size:14px;color:#435853}
+#options{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:10px}
+label{display:grid;gap:5px;font-size:12px;color:#45615c;font-weight:550;flex:1}
+label:has(#start){flex:0 0 100%}label select{width:100%;font-weight:500}
+#numbers{border-top:1px solid var(--line);margin-top:6px;padding:7px 0}.row{font-size:13px;color:#46625e;padding:5px 0}.row strong{color:var(--ink);font-weight:620;font-size:16px;font-variant-numeric:tabular-nums}
+#plot{background:#f6f8f5;border-radius:12px;margin:6px 0 13px;padding:12px 14px 7px}
+#plot svg{width:100%;height:75px;display:block}#live{font-size:16px;font-weight:680}#measure{font-size:12px;color:#45615c}
+#note,footer{font-size:12px;color:#55706a;line-height:1.5}footer{padding:14px 2px}#note{margin:0}a{color:#17655e}
+@media(max-width:920px){main{padding:16px}nav{gap:5px;margin:15px 0}nav button{padding:8px 11px;font-size:13px}aside{padding:17px}}
+@media(max-width:790px){article{grid-template-columns:1fr}#stage{min-height:clamp(265px,43vh,490px)}aside{border-left:none;border-top:1px solid var(--line)}h1{font-size:25px}header {align-items:start;flex-wrap:wrap}header select{padding:8px;font-size:13px}#status{left:8px;top:8px;font-size:11px;max-width:calc(100% - 115px)}#reset{right:8px;top:8px;padding:7px}main{padding:12px}.scrub{gap:6px;margin:0 9px 10px;padding:7px 9px}#play{min-width:69px;padding:8px}.tag{font-size:10px}nav{margin:12px 0}label select{font-size:13px}}
+</style>
+<main>
+<header><div><div class="tag">W1 &nbsp; / &nbsp; Project Chrono 10</div><h1>Case motion tests</h1></div>
+<select id="profile" aria-label="Print profile"><option value="standard">P1S Standard · 2 walls</option><option value="saved">Saved W1 · 3–4 walls</option></select></header>
+<nav aria-label="Test"></nav>
+<article>
+<section><div id="stage"><div id="status">Preparing the model…</div><button id="reset">Reset view</button></div>
+<div class="scrub"><button id="play">Play</button><input id="time" aria-label="Replay position" min="0" max="1000" type="range" value="0"><output></output></div></section>
+<aside>
+<div class="tag" id="type"></div><h2></h2><p id="intro"></p>
+<div id="options"></div><div id="numbers"></div>
+<div id="plot"><div class="flex"><span id="measure"></span><span id="live"></span></div>
+<svg viewBox="0 0 300 85" preserveAspectRatio="none"><path d="M0 10H300 M0 43H300 M0 76H300" stroke="#dfe5df"/><path fill="none" id="zero" stroke="#b16d3a" stroke-dasharray="4 4"/><path id="curve" fill="none" stroke="#258677" stroke-width="2.3"/><path id="marker" stroke="#153d38"/><circle id="dot" r="4" fill="#153d38"/></svg></div>
+<p id="note"></p>
+</aside></article>
+<footer>Recorded simulations of the interlocking W1. Drag to rotate and scroll to zoom. Time is slowed for inspection. All values are estimates. Each pump is modeled at <a href="https://www.cambridgemedsupply.com/breastpumps/zomee-breastpumps/zomee-w1-breastpump">272 g</a>. The print profiles use PLA Basic and 0.20 mm layers. Joint friction and stiffness are unmeasured.</footer>
+</main>
+<script type="application/octet-stream" id="data">MODEL_DATA</script><script>VIEWER_CODE</script></html>

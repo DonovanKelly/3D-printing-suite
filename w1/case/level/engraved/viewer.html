@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>W1 Level · Engraved lids</title>
+<style>
+*{box-sizing:border-box}
+body{--pine:#184f48;--ink:#183932;--soft:#5c6d65;margin:0;color:var(--ink);background:#faf9f5;font:15px system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:490px}
+header,footer,nav,label,.brand,button,.presets{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:22px 4.2%;gap:16px}
+header{flex-wrap:wrap;border-bottom:1px solid #dfdfd7}
+.brand{gap:13px}
+h1{font:normal clamp(25px,2.4vw,39px)/1.16 Georgia,serif;margin:3px 0 0;letter-spacing:-.035em}
+small{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;width:23px;height:23px}
+.brand>svg{width:43px;height:52px;stroke-width:1.4;color:#347c6c}
+nav{gap:4px}
+button{cursor:pointer;font:600 14px system-ui,sans-serif;color:var(--ink);border:0;background:transparent;border-radius:30px;padding:12px 17px;gap:9px;justify-content:center;white-space:nowrap}
+button:hover{background:#ebede5}
+button[aria-pressed=true]{background:var(--pine);color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #d78750;outline-offset:2px}
+section{flex:1;position:relative;min-height:0;background:radial-gradient(ellipse at 53% 32%,#fffdfa 20%,#eeeae2)}
+main{position:absolute;inset:0;overflow:hidden;cursor:grab;display:grid;place-items:center}
+main:active{cursor:grabbing}
+main canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.presets{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);gap:4px;padding:5px;border-radius:36px;background:#fffef9f5;box-shadow:0 2px 14px #1e2f2914}
+.presets button{font-size:13px;padding:9px 16px}
+.presets button:last-child{padding:8px 11px}
+.presets svg{width:19px;height:19px}
+footer{border-top:1px solid #dfdfd7;font-size:13px;line-height:1.4;color:var(--soft);flex-wrap:wrap;gap:8px}
+label{cursor:pointer;color:var(--ink);font-weight:500;gap:.5rem}
+#project{display:flex;align-items:center;gap:7px;color:var(--pine);font-weight:650;text-decoration:none}
+#project:hover{text-decoration:underline}
+#project svg{width:17px;height:17px}
+input{accent-color:var(--pine);width:17px;height:17px;margin:0}
+@media(max-width:890px){
+header{justify-content:center;flex-direction:column;padding:14px 6px 9px;gap:11px}
+footer{justify-content:center;text-align:center;padding:13px;font-size:12px;column-gap:24px}
+nav{width:100%;justify-content:center}
+nav button{font-size:clamp(11px,2.9vw,14px);padding:10px clamp(6px,2.1vw,16px);gap:5px}
+.brand>svg{width:31px;height:41px}nav svg{width:18px;height:18px}
+.presets{bottom:10px}
+.presets button{font-size:12px;padding:8px 12px}
+.hint{display:none}
+}
+@media(max-width:360px){nav svg{display:none}}
+@media(max-height:580px){header{flex-direction:row;padding:7px;gap:6px}.brand{display:none}footer{padding:5px}body{min-height:325px}.presets{bottom:4px}}
+</style>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 48" aria-hidden="true"><path d="M7 45Q22 33 24 8M12 40C3 34 5 28 5 23Q15 29 12 40ZM17 33Q23 24 36 26Q29 36 17 33ZM20 24Q8 21 11 8Q19 14 20 24ZM23 15Q23 4 33 2Q33 13 23 15Z"/><circle cx="32" cy="19" r="2.3"/></svg>
+    <div><small>W1 Level</small><h1>Engraved lids</h1></div>
+  </div>
+  <nav aria-label="Lid design">
+    <button data-design="Wildflowers" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8C7-1 17-1 14 8C21 1 26 12 16 12C26 13 21 23 14 16C17 25 7 25 10 16C3 23 -2 13 8 12C-2 12 3 1 10 8Z"/><circle cx="12" cy="12" r="2"/></svg>Wildflowers</button>
+    <button data-design="Olive" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21L14 10M13 11Q12 3 21 3Q21 10 13 11ZM7 17Q1 11 6 6Q11 10 7 17ZM8 16Q14 12 20 16Q15 22 8 16Z"/></svg>Olive wreath</button>
+    <button data-design="Moon" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3A9 9 0 1 0 21 14A8 8 0 0 1 11 3ZM18 2L19 6L22 7L19 8L18 11L17 8L14 7L17 6Z"/></svg>Moon &amp; stars</button>
+  </nav>
+</header>
+<section>
+  <main aria-label="Interactive W1 case"><span id="status" role="status">Preparing the case…</span></main>
+  <div class="presets" role="group" aria-label="Camera">
+    <button data-view="detail" aria-pressed="true">Engraving</button>
+    <button data-view="whole" aria-pressed="false">Whole case</button>
+    <button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11A8.3 8.3 0 1 1 6 18M4 5V11H10"/></svg></button>
+  </div>
+</section>
+<footer>
+  <label><input type="checkbox" id="contrast" checked>Enhance carved shadows</label>
+  <span>0.42 mm recess &nbsp;·&nbsp; Single filament</span>
+  <span class="hint">Drag to rotate &nbsp;·&nbsp; Scroll to zoom</span>
+  <a id="project" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V16M6 10L12 16L18 10M3 16V21H21V16"/></svg><span></span></a>
+</footer>
+<script type="application/octet-stream" id="data">MODEL_DATA</script>
+<script>VIEWER_CODE</script>
+</html>

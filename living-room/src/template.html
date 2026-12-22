@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efece5">
+<title>Dining, kitchen &amp; laundry · 3D model</title>
+<style>
+:root {color:#28312e; font:14px/1.3 system-ui,sans-serif; background:#f2f0ea; --paper:#fffcf7f2;--shadow:0 2px 4px #4337200a,0 8px 26px #48382412;--ink:#263e37}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden}
+main{position:fixed;inset:0;background:radial-gradient(ellipse at 47% 40%,#fbfaf6 0%,#f2f0ea 68%,#eae7df 100%);user-select:none}
+canvas{display:block;touch-action:none;cursor:grab;width:100%;height:100%;outline:none}
+canvas:active{cursor:grabbing}
+[hidden]{display:none!important}
+svg{display:block;flex:none;pointer-events:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;border-radius:24px;color:inherit;cursor:pointer;font:500 14px/1 system-ui,sans-serif;min-height:40px;padding:0 17px;transition:background .15s,color .15s;white-space:nowrap}
+button:hover{background:#eeeae2}
+button:focus-visible{outline:3px solid #bc7e50;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button svg{width:18px;height:18px}
+header{position:absolute;top:max(24px,env(safe-area-inset-top));left:34px;right:32px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+h1{font:normal 36px/1.15 Georgia,'Times New Roman',serif;margin:0 0 6px;letter-spacing:-1.4px}
+#size{font-size:13px;color:#606962;font-variant-numeric:tabular-nums}
+.strip{display:flex;gap:2px;padding:5px;border-radius:32px;background:var(--paper);box-shadow:var(--shadow);border:1px solid #44352118;pointer-events:auto;align-items:center}
+.tools{position:absolute;right:32px;bottom:32px;gap:0}
+.tools button{padding:0;width:42px}
+.divider{height:20px;width:1px;background:#38312424;margin:0 5px}
+footer{position:absolute;bottom:max(31px,env(safe-area-inset-bottom));left:34px;display:flex;align-items:center;gap:10px;font-size:13px;color:#525e58;min-height:45px;pointer-events:none}
+footer svg{width:20px;height:20px}
+#elevations,#views{position:absolute;bottom:max(32px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+#views button{font-size:13px;min-height:38px}
+#viewNote{position:absolute;bottom:max(98px,calc(env(safe-area-inset-bottom) + 65px));left:50%;transform:translateX(-50%);padding:7px 14px;border-radius:24px;background:#1c2625b8;color:white;font-size:13px;white-space:nowrap;pointer-events:none}
+#status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#59615c}
+#plan{position:absolute;inset:0;width:100%;height:100%;stroke-width:1.35;overflow:visible}
+#plan text{stroke:none;fill:#37413d;font:500 13px system-ui,sans-serif}
+#plan .note{font-size:12px;font-weight:600;fill:#2a352f}
+#plan .size{font-variant-numeric:tabular-nums;font-size:13px;fill:#615f57}
+#plan .tick{stroke:#868475;stroke-width:1}
+#plan .edge{stroke:#333d39;stroke-width:3}
+#plan .arc{stroke:#656864;stroke-width:1.4}
+#plan .callout{fill:#fffdf7f5;stroke:#57442a25;stroke-width:1}
+.inside header{flex-direction:row}
+.inside .brand,.inside footer,.inside .tools,.plan .tools,.plan footer,.wall .tools,.wall footer{display:none}
+.inside canvas{cursor:move}
+.plan canvas,.wall canvas{cursor:default}
+#plan .note{paint-order:stroke;stroke:#fffdf7;stroke-width:2.5px}
+@media(max-width:740px), (max-height:510px) {
+  header{top:max(16px,env(safe-area-inset-top));left:12px;right:12px;justify-content:center;gap:15px;flex-direction:column}
+  .brand{text-align:center}
+  h1{font-size:28px;margin:0 0 3px}
+  #size{font-size:12px}
+  .inside header{justify-content:center}
+  .tools{right:50%;transform:translateX(50%);bottom:max(54px,calc(env(safe-area-inset-bottom) + 44px))}
+  footer{left:0;right:0;justify-content:center;bottom:max(7px,env(safe-area-inset-bottom));font-size:12px}
+  button{min-height:37px;padding:0 13px;font-size:13px;gap:6px}
+  #views button{padding:0 10px;font-size:12px}
+  #elevations,#views{bottom:max(15px,env(safe-area-inset-bottom))}
+  #viewNote{bottom:max(76px,calc(env(safe-area-inset-bottom) + 61px));font-size:12px}
+  #plan text,#plan .note,#plan .size{font-size:11px}
+}
+@media(max-height:510px) {
+  .brand,footer{display:none}
+  header{align-items:flex-end;top:8px;right:8px}
+  .inside header{justify-content:flex-start}
+  .tools{bottom:8px;right:8px;transform:none}
+  #viewNote{display:none}
+}
+@media(max-width:355px) {
+  button{padding:0 9px}
+  #views button{padding:0 7px}
+  #viewNote{font-size:11px}
+}
+
+.rooms button{padding:0 15px}
+#island{width:auto;padding:0 13px;gap:6px;font-size:13px}
+#island[aria-pressed=true]{background:#e5ede5;color:#254a3e}
+#island[aria-pressed=false]{text-decoration:line-through}
+#inspect{position:absolute;bottom:28px;left:32px;border-radius:18px;padding:14px 12px 14px 19px;background:var(--paper);box-shadow:var(--shadow);border:1px solid #44352118;display:flex;align-items:center;gap:18px}
+#inspect strong{font:normal 22px/1.1 Georgia,serif;letter-spacing:-.5px}
+#inspect button{width:37px;padding:0}
+#dimensions,#detail{font-size:13px;color:#525e58;margin-top:4px;font-variant-numeric:tabular-nums}
+#inspect:not([hidden])~footer{display:none}
+@media(min-width:1141px){
+  .brand{min-width:210px}
+}
+@media(max-width:1140px){
+  header,.inside header{flex-flow:row wrap;justify-content:space-between;gap:8px;left:15px;right:15px}
+  .brand{text-align:left}
+  h1{font-size:27px}
+  .rooms button,button{padding:0 11px;font-size:13px}
+  #size{font-size:12px}
+}
+@media(max-width:935px), (max-height:510px){
+  header,.inside header{justify-content:center;align-items:center;top:14px;left:4px;right:4px}
+  .brand{width:100%;text-align:center}
+  .rooms button{padding:0 12px}
+}
+@media(max-width:740px){
+  #inspect{bottom:max(118px,calc(env(safe-area-inset-bottom) + 108px));left:50%;width:max-content;max-width:95vw;transform:translateX(-50%);gap:10px}
+  #inspect strong{font-size:19px}
+  #dimensions,#detail{font-size:12px}
+  #tip{font-size:11px}
+  #views{max-width:98vw}
+}
+@media(max-width:687px) and (min-height:511px){
+  header,.inside header{flex-direction:column;gap:9px}
+  .brand{margin-bottom:2px}
+  .rooms button{padding:0 13px}
+}
+@media(max-height:510px){
+  .brand{display:none}
+  .rooms button,button{font-size:12px;padding:0 10px;min-height:33px}
+  header,.inside header{top:7px}
+  #inspect{bottom:8px;left:8px;transform:none;padding:9px 10px;gap:3px}
+  #inspect strong{font-size:17px}
+  #dimensions,#detail{font-size:11px}
+}
+@media(max-width:365px){
+  .rooms button,button{font-size:12px;padding:0 9px}
+  #inspect{padding:10px}
+}
+
+@media(max-width:410px){
+  [data-mode]{padding:0 10px;gap:4px}
+}
+@media(max-width:364px){
+  [data-mode]{padding:0 10px}
+  [data-mode] svg{display:none}
+}
+@media(max-height:510px){
+  #elevations{bottom:7px}
+}
+</style>
+</head>
+<body>
+<main id="app">
+  <canvas id="scene" tabindex="0" aria-label="Interactive dining, kitchen and laundry model. Drag to rotate or look around."></canvas>
+  <svg id="plan" hidden aria-label="Estimated floor plan"></svg>
+  <header>
+    <div class="brand"><h1>Kitchen</h1><div id="size"></div></div>
+    <nav class="strip rooms" aria-label="Room">
+      <button data-room="all">All rooms</button>
+      <button data-room="dining">Dining</button>
+      <button data-room="kitchen">Kitchen</button>
+      <button data-room="laundry">Laundry</button>
+    </nav>
+    <nav class="strip" aria-label="View">
+      <button data-mode="orbit" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2 2.8 7.2v9.6L12 22l9.2-5.2V7.2ZM3 7.2l9 5.3 9-5.3m-9 5.3V22"/></svg>3D view</button>
+      <button data-mode="inside" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s3.4-7 10-7 10 7 10 7-3.4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>Inside</button>
+      <button data-mode="plan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 3H3v18h18V3h-4M3 13h6m5 0h7M9 13V9"/></svg>Plan</button>
+      <button data-mode="wall" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 3h20v18H2ZM2 10h20M8.5 3v7m7-7v7M2 15h20M12 15v6"/></svg>Walls</button>
+    </nav>
+  </header>
+  <div id="status" role="status">Preparing the room…</div>
+  <div class="strip tools" aria-label="Model controls">
+    <button id="island" title="Show or hide the rolling island" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 5h20M4 5v12h16V5M5 9h14M7 19v1m10-1v1"/></svg>Island</button>
+    <div class="divider" id="islandGap"></div>
+    <button id="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button>
+    <div class="divider"></div>
+    <button id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+  </div>
+  <aside id="inspect" hidden aria-live="polite">
+    <div><strong id="part"></strong><div id="dimensions"></div><div id="detail"></div></div>
+    <button aria-label="Close dimensions" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </aside>
+  <div id="elevations" class="strip" aria-label="Wall elevation" hidden></div>
+  <div id="views" class="strip" aria-label="Look toward" hidden>
+    </div>
+  <div id="viewNote" hidden>Drag to look · Click the floor or use WASD to move</div>
+  <footer><svg viewBox="0 0 24 24"><path d="M7 7a12 5 0 1 1-3 1.5M3 5v4h4"/><path d="M11 7c-2 6 0 14 3 14 1.7 0 2.6-2.1 3-4M10 4c2-1.5 4-.4 5 1"/></svg><span id="tip">Drag to rotate &nbsp; · &nbsp; Scroll to zoom</span></footer>
+</main>
+<!-- bundle -->
+</body>
+</html>

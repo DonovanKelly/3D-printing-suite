@@ -1,0 +1,24 @@
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.codegraph/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# These W1 files can contain contact details in the geometry or artwork.
+contact.txt
+/w1/case/level/engraved/**/*.svg
+/w1/case/level/engraved/**/*.png
+/w1/case/level/engraved/**/W1-*.html
+/w1/case/level/engraved/**/W1-*.3mf
+!/w1/case/level/engraved/garden/W1-Garden-Cradle.3mf
+/w1/case/level/swing/garden/*.svg
+/w1/case/level/swing/garden/*.png
+/w1/case/level/swing/garden/W1-*.html
+/w1/case/level/swing/garden/W1-*.3mf
+!/w1/case/level/swing/garden/W1-Garden-Paddle-Cradle.3mf
