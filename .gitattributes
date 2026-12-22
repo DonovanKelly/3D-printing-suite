@@ -1,0 +1,11 @@
+# Keep generated models, guides and bundled previews byte-for-byte.
+*.3mf binary
+*.glb binary
+*.pdf binary
+*.sc binary
+*.step binary
+*.stl binary
+*.zip binary
+cascade/**/Cascade*.html binary
+living-room/index.html binary
+w1/**/W1-*.html binary

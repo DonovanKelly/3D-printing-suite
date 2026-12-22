@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>W1 Level · Latch comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;min-height:480px;display:flex;flex-direction:column;font:15px system-ui,sans-serif;background:#fff;color:#183932;--pine:#19574f}
+header,footer,nav,.actions,label{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:19px 4%;gap:14px;flex-wrap:wrap}
+h1{font:normal clamp(22px,2.4vw,33px)/1.3 Georgia,serif;margin:0;letter-spacing:-.025em}
+h1 span{color:#477c71}
+nav,.actions{gap:4px}
+button,a{font:600 14px system-ui,sans-serif;cursor:pointer;border:0;color:inherit;white-space:nowrap;text-decoration:none}
+button{padding:11px 18px;background:transparent;border-radius:24px}
+button:hover{background:#edf4f1}
+button[aria-pressed=true],#pull{background:var(--pine);color:white}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ed9444;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+section{flex:1;position:relative;min-height:0;background:radial-gradient(ellipse at center,#fffefa,#eae9e3)}
+main,canvas{position:absolute;inset:0;width:100%;height:100%}
+main{display:grid;place-items:center;overflow:hidden;cursor:grab}
+main:active{cursor:grabbing}
+#camera{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;background:#ffffffef;border-radius:28px;padding:5px;box-shadow:0 3px 15px #34271919}
+#camera button{font-size:13px;padding:9px 14px}
+.actions{gap:8px}
+#lid{border:1px solid #c4d1cc;color:var(--pine)}
+#pull:hover{background:#0d433e}
+#pull,#lid{min-width:110px}
+label{gap:12px;flex:1;max-width:490px;font-weight:600;font-size:13px}
+input{accent-color:var(--pine);flex:1;min-width:70px;cursor:pointer}
+output{font-variant-numeric:tabular-nums;min-width:34px}
+#detail{font-size:13px;color:#49655f;line-height:1.55;min-width:200px}
+#detail b{display:block;color:#12453f;font-size:14px}
+a{color:var(--pine);font-size:13px}
+a:hover{text-decoration:underline}
+aside{padding:11px 4%;display:flex;justify-content:space-between;border-top:1px solid #e5e8e5;color:#55716b;font-size:13px;gap:12px}
+@media(max-width:870px){
+header,footer{justify-content:center;padding:11px 14px;gap:10px}
+header{flex-direction:column;gap:5px}
+header button{padding:8px 17px}
+#detail{text-align:center;flex-basis:100%;font-size:12px}
+#detail b{display:inline;font-size:12px;margin-right:7px}
+aside{font-size:11px;align-items:center;padding:8px 12px}
+aside span{max-width:63%} a{font-size:12px}
+}
+@media(max-width:590px){
+label{order:1;flex-basis:100%;max-width:340px}
+.actions{order:2}
+#camera{bottom:9px}#camera button{padding:7px 12px;font-size:12px}
+#lid,#pull{padding:10px 15px}
+}
+@media(max-height:540px) and (min-width:591px){body{min-height:320px}header{flex-direction:row;padding:4px 14px}footer{padding:7px 14px}#detail,aside{display:none}#camera{bottom:7px}}
+</style>
+<header>
+  <h1><span>W1 Level</span> &nbsp; Swing latches</h1>
+  <nav aria-label="Latch design">
+    <button data-part="Short">Short tab</button>
+    <button data-part="Paddle">Paddle</button>
+    <button data-part="Loop">Loop</button>
+  </nav>
+</header>
+<section>
+  <main aria-label="3D model of the W1 Level case"><span role="status">Preparing the case…</span></main>
+  <nav id="camera" aria-label="Reset camera">
+    <button data-view="detail">Latch</button>
+    <button data-view="side">Side</button>
+    <button data-view="case">Whole case</button>
+  </nav>
+</section>
+<footer>
+  <div id="detail" aria-live="polite"><b></b><span></span></div>
+  <label>Latch angle<input type="range" min="0" max="85" value="0" step=".25"><output>0°</output></label>
+  <div class="actions"><button id="pull">Pull tab</button><button id="lid">Open lid</button></div>
+</footer>
+<aside><span>Drag to rotate · Scroll to zoom · Spring motion is approximate</span><a download href="W1-P1S-Latch-Test.3mf">P1S test plate ↓</a></aside>
+<script type="application/octet-stream" id="data">MODEL_DATA</script>
+<script>VIEWER_CODE</script>
+</html>

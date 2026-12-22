@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Wildflower Garden · W1 Level Paddle</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbfaf6;color:#203e36;font:15px system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:445px;--pine:#195348;--line:#e1e0d8}
+header,footer,.brand,.download,nav,button,label,.tools{display:flex;align-items:center}
+header,footer{padding:18px 4.2%;gap:14px;justify-content:space-between}
+.brand{gap:15px}
+svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;width:20px;height:20px}
+.brand>svg{width:44px;height:54px;color:#42806b;stroke-width:1.35}
+h1{font:normal clamp(26px,2.5vw,38px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:4px 0 0}
+small{font-size:10px;letter-spacing:.18em;font-weight:700;color:#487566;text-transform:uppercase}
+.download,button{color:var(--pine);gap:8px;border-radius:26px;border:0;background:transparent;cursor:pointer;font:600 14px system-ui,sans-serif;justify-content:center;text-decoration:none;white-space:nowrap;padding:11px 15px}
+.download{background:var(--pine);color:white;padding:13px 20px}
+.download:hover{background:#236b59}
+button:hover{background:#e5efe7}
+button[aria-pressed=true]{background:var(--pine);color:white}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #dc8a54;outline-offset:2px}
+section{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;padding-bottom:15px;gap:2px;background:radial-gradient(ellipse at 48% 33%,#fffdf8 8%,#f0ede4 100%);border-block:1px solid var(--line)}
+main{position:relative;flex:1;min-height:0;display:grid;place-items:center;cursor:grab;overflow:hidden}
+main:active{cursor:grabbing}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.tools{gap:12px;justify-content:center}
+
+nav{gap:3px;border-radius:26px;padding:5px;box-shadow:0 3px 18px #1c3d3610;background:#fffefa}
+footer{font-size:13px;color:#64746b;line-height:1.4}
+label,.actions{gap:9px;color:var(--pine);font-weight:550;cursor:pointer}
+.actions{display:flex}
+input{accent-color:var(--pine);cursor:pointer;margin:0}
+#contrast{width:17px;height:17px}
+.angle{flex:1;max-width:390px}
+.angle input{flex:1;min-width:75px}
+output{font-variant-numeric:tabular-nums;min-width:33px}
+#pull{background:var(--pine);color:white;min-width:110px}
+#pull:hover{background:#236b59}
+#lid{min-width:102px;border:1px solid #a2bfb5}
+button:disabled{opacity:.46;cursor:default}
+.hint{font-size:12px;color:#61756c;text-align:center;margin:2px 0 10px}
+@media(max-width:850px){
+header{padding:14px 18px}.brand{gap:10px}.brand>svg{width:31px;height:44px}
+footer{gap:12px;font-size:12px;padding:12px 16px}
+button{padding:10px 12px;font-size:13px}
+}
+@media(max-width:700px){
+footer{display:grid;grid-template-columns:1fr auto;gap:10px}
+.angle{grid-area:1/1/2/3;max-width:none}
+.actions{gap:5px}
+#pull,#lid{min-width:0;padding:10px 13px}
+.hint,.wide,.brand>svg{display:none}
+.download{padding:11px;font-size:12px}
+h1{font-size:clamp(20px,5.8vw,27px)}small{font-size:9px;letter-spacing:.13em}
+}
+@media(max-width:545px){
+nav{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:20px;gap:1px}
+.tools{padding:0 12px}nav{flex:1;max-width:400px}
+section{padding-bottom:10px}button{padding:8px 5px;font-size:12px}
+}
+@media(max-height:530px){
+body{min-height:330px}header{padding-block:5px}h1{font-size:21px;margin:0}
+.brand>svg,small,.hint{display:none}footer{padding-block:6px}
+section{padding-bottom:4px}.download,button{padding-block:7px;font-size:12px}
+}
+</style>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 42 54" aria-hidden="true"><path d="M4 51Q20 41 18 26M12 44Q1 41 3 31Q12 34 12 44ZM16 39Q24 28 35 31Q32 41 16 39Z"/><g transform="translate(18,15)"><circle r="2.3"/><path id="petal" d="M0 -5C-3.4 -6 -3.3 -13 0 -13C3.3 -13 3.4 -6 0 -5Z"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/></g><circle cx="35" cy="24" r="1.5"/></svg>
+    <div><small>W1 Level &nbsp; / &nbsp; Paddle latch</small><h1>Wildflower Garden</h1></div>
+  </div>
+  <a class="download" href="W1-P1S-Garden-Paddle.3mf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V16M6 10L12 16L18 10M3 16V21H21V16"/></svg><span><span class="wide">Download </span>P1S 3MF</span></a>
+</header>
+<section>
+  <main aria-label="Rotate or zoom the engraved case"><span id="status" role="status">Preparing the case…</span></main>
+  <div class="tools">
+    <nav aria-label="Camera">
+      <button data-view="case">Whole case</button>
+      <button data-view="back">Back</button>
+      <button data-view="engraving">Engraving</button>
+      <button data-view="top">Top</button>
+      <button data-view="base">Base</button>
+      <button data-view="detail">Latch</button>
+    </nav>
+  </div>
+</section>
+<footer>
+  <label><input type="checkbox" id="contrast" checked>Enhance engraving</label>
+  <label class="angle">Latch angle<input type="range" min="0" max="85" value="0" step=".25"><output>0°</output></label>
+  <div class="actions"><button id="pull">Pull tab</button><button id="lid">Open lid</button></div>
+</footer>
+<div class="hint">Drag to rotate &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Spring motion is approximate &nbsp;·&nbsp; The print uses one filament</div>
+<script type="application/octet-stream" id="data">MODEL_DATA</script>
+<script>VIEWER_CODE</script>
+</html>
