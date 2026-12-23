@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book scanning stand</title>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font:
+          16px/1.42 system-ui,
+          sans-serif;
+        color: #172f33;
+        background: #f1f3f1;
+        --ink: #172f33;
+        --teal: #166360;
+        --muted: #4d6567;
+      }
+      body,
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(330px, 31vw, 430px);
+        min-height: 100vh;
+      }
+      #stage {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        min-height: 450px;
+        isolation: isolate;
+        overflow: hidden;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        outline-offset: -3px;
+      }
+      #views {
+        position: absolute;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 4px;
+        white-space: nowrap;
+        padding: 4px;
+        background: #fffffff2;
+        border-radius: 15px;
+        box-shadow: 0 2px 16px #1a454614;
+      }
+      button {
+        border: 0;
+        border-radius: 11px;
+        background: transparent;
+        font: 600 14px system-ui;
+        min-height: 40px;
+        padding: 0 15px;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      button:hover {
+        background: #e1efec;
+        color: var(--ink);
+      }
+      button[aria-pressed='true'],
+      #apply {
+        background: var(--teal);
+        color: white;
+      }
+      #apply {
+        width: 100%;
+        height: 46px;
+        margin-top: 14px;
+        font-size: 15px;
+      }
+      #apply:hover {
+        background: #0b4e4c;
+      }
+      #apply:disabled {
+        cursor: default;
+        background: #e5efeb;
+        color: #285e58;
+      }
+      #hint,
+      #distance {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      #hint {
+        bottom: 20px;
+        max-width: 95%;
+        width: max-content;
+        white-space: normal;
+        text-align: center;
+        color: var(--muted);
+        padding: 5px 12px;
+        border-radius: 8px;
+        background: #f1f3f1dc;
+      }
+      #distance {
+        background: #fff;
+        color: var(--teal);
+        padding: 5px 10px;
+        font-weight: 700;
+        box-shadow: 0 2px 8px #21434412;
+        border-radius: 8px;
+        transform: translate(-50%, -50%);
+      }
+      aside {
+        background: #fff;
+        padding: clamp(20px, 2.3vw, 36px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+        border-left: 1px solid #e3e7e3;
+      }
+      h1 {
+        font-size: clamp(24px, 2.2vw, 32px);
+        letter-spacing: -1px;
+        font-weight: 650;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 17px;
+        font-weight: 650;
+        letter-spacing: -0.3px;
+      }
+      p,
+      summary {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      header p {
+        margin-top: 6px;
+      }
+      section {
+        display: grid;
+        gap: 14px;
+        border-top: 1px solid #dfe7e5;
+        padding-top: 17px;
+      }
+      label {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 4px 12px;
+        font-size: 14px;
+        font-weight: 520;
+      }
+      input[type='range'] {
+        grid-column: 1/-1;
+        width: 100%;
+        margin: 0;
+        height: 21px;
+        accent-color: var(--teal);
+        cursor: pointer;
+      }
+      output,
+      strong {
+        font-variant-numeric: tabular-nums;
+      }
+      output {
+        color: var(--teal);
+        font-size: 15px;
+        font-weight: 650;
+      }
+      #gap {
+        font-size: 38px;
+        color: var(--teal);
+        letter-spacing: -1.5px;
+        line-height: 1.22;
+      }
+      #gap.small {
+        color: #9e4a15;
+      }
+      #spread {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: 1fr 1fr;
+      }
+      #spread label {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+      }
+      #spread output {
+        font-size: 14px;
+      }
+      summary {
+        font-weight: 600;
+        color: var(--teal);
+        cursor: pointer;
+      }
+      details[open] summary {
+        margin-bottom: 12px;
+      }
+      details p {
+        margin-top: 6px;
+      }
+      #feedback {
+        font-size: 14px;
+        color: var(--ink);
+      }
+      #estimate {
+        display: grid;
+        gap: 4px;
+      }
+      #fallback {
+        position: absolute;
+        top: 45%;
+        width: 100%;
+        text-align: center;
+        padding: 0 30px;
+      }
+      @media (max-width: 820px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        #stage {
+          height: 55svh;
+          min-height: 370px;
+          position: relative;
+        }
+        #views {
+          top: 10px;
+        }
+        #views button {
+          padding: 0 10px;
+          font-size: 13px;
+          min-height: 42px;
+        }
+        #hint {
+          bottom: 6px;
+          font-size: 12px;
+        }
+        aside {
+          padding: 22px clamp(18px, 5vw, 40px) 40px;
+          gap: 16px;
+        }
+        #gap {
+          font-size: 32px;
+        }
+        #spread label {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 390px) {
+        #views button {
+          padding: 0 6px;
+        }
+        #views {
+          gap: 0;
+        }
+      }
+      #variants {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 4px;
+        border-radius: 14px;
+        background: #f1f4f3;
+        margin: 16px 0 10px;
+      }
+      #variants button {
+        padding: 0 8px;
+      }
+      #storeNotes {
+        display: grid;
+        gap: 15px;
+      }
+      #storedSize {
+        color: var(--teal);
+        font-size: 23px;
+        letter-spacing: -0.7px;
+      }
+      #scan {
+        display: grid;
+        gap: 17px;
+      }
+      #return {
+        border: 1px solid var(--teal);
+        color: var(--teal);
+      }
+      #views button {
+        padding: 0 11px;
+      }
+      @media (max-width: 500px) {
+        #views button {
+          padding: 0 7px;
+        }
+        #views {
+          gap: 0;
+        }
+      }
+      @media (max-width: 365px) {
+        #views button {
+          font-size: 12px;
+          padding: 0 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="stage">
+        <canvas
+          aria-label="An adjustable arm holds a phone above an open book. The base is open at the front."
+        ></canvas>
+        <div id="views" role="group" aria-label="View">
+          <button data-view="stand" aria-pressed="true">Stand</button>
+          <button data-view="base" aria-pressed="false">Base</button>
+          <button data-view="lock" aria-pressed="false">Arm</button>
+          <button data-view="cradle" aria-pressed="false">Cradle</button>
+          <button data-view="camera" aria-pressed="false">Lens</button>
+          <button data-view="stored" aria-pressed="false">Stored</button>
+        </div>
+        <div id="distance" hidden></div>
+        <div id="hint">Drag to rotate · Scroll or pinch to zoom</div>
+        <p id="fallback" hidden>The 3D view needs WebGL 2. The height calculator still works.</p>
+      </div>
+      <aside>
+        <header>
+          <h1>Book scanning stand</h1>
+          <p>P1S · PLA · M4 and M5 flat-head screws</p>
+          <div id="variants" role="group" aria-label="Stand design">
+            <button aria-pressed="true">Shelf</button>
+            <button aria-pressed="false">Pack</button>
+            <button aria-pressed="false">Fold</button>
+          </div>
+          <p id="summary">Five sections lift apart. The height setting stays in place.</p>
+        </header>
+        <section hidden id="storeNotes">
+          <h2>Space for storage</h2>
+          <strong id="storedSize"></strong>
+          <p id="storageHelp"></p>
+          <h2>Set up for scanning</h2>
+          <p id="setupHelp"></p>
+          <button id="return">Show assembled stand</button>
+        </section>
+        <div id="scan">
+          <section>
+            <div>
+              <h2>Lens to page</h2>
+              <strong id="gap" aria-live="polite"></strong>
+            </div>
+            <label
+              >Lens above table <output for="stop"></output>
+              <input
+                aria-label="Lens above table"
+                id="stop"
+                type="range"
+                min="12"
+                max="21"
+                step="1"
+                value="17"
+              />
+            </label>
+            <label
+              >Page above table <output for="page"></output>
+              <input
+                aria-label="Page above table"
+                id="page"
+                type="range"
+                min="0.25"
+                max="3"
+                step="0.25"
+                value="2"
+              />
+            </label>
+          </section>
+          <section>
+            <h2>Open book</h2>
+            <div id="spread">
+              <label
+                >Full width <output for="width"></output>
+                <input
+                  aria-label="Full width"
+                  type="range"
+                  id="width"
+                  min="8"
+                  max="19"
+                  step=".25"
+                  value="17"
+                />
+              </label>
+              <label
+                >Page length <output for="depth"></output>
+                <input
+                  aria-label="Page length"
+                  type="range"
+                  id="depth"
+                  min="6"
+                  max="12"
+                  step=".25"
+                  value="11"
+                />
+              </label>
+            </div>
+            <details>
+              <summary>Calibrate the 4:3 lens view</summary>
+              <label
+                >Width visible at 12 in <output for="span"></output>
+                <input
+                  aria-label="Width visible at 12 inches"
+                  id="span"
+                  type="range"
+                  min="8"
+                  max="24"
+                  step=".25"
+                  value="16"
+                />
+              </label>
+              <p>
+                The initial 16 in is an example. Set the app to landscape 4:3. Hold the lens 12 in above
+                a ruler. Enter the full width you see. Keep the same lens and zoom.
+              </p>
+            </details>
+          </section>
+          <section>
+            <div id="estimate" aria-live="polite">
+              <p id="frame"></p>
+              <p id="feedback"></p>
+            </div>
+            <div>
+              <p>Allow 15 in above the page and ½ in of image space around the book.</p>
+              <button id="apply"></button>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </main>
+    <!-- code -->
+  </body>
+</html>

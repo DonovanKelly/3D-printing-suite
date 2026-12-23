@@ -1,0 +1,742 @@
+{
+  "Shelf": {
+    "groups": {
+      "base_Hub": "rail",
+      "base_Left_wing": "rail",
+      "base_Left_heel": "Left",
+      "base_Left_toe": "Left",
+      "base_Left_link": "rail",
+      "base_Hub_1_screw": "rail",
+      "base_Hub_1_nut": "rail",
+      "base_Hub_2_screw": "rail",
+      "base_Hub_2_nut": "rail",
+      "base_Left_wing_3_screw": "rail",
+      "base_Left_wing_3_nut": "rail",
+      "base_Left_wing_4_screw": "rail",
+      "base_Left_wing_4_nut": "rail",
+      "base_Left_join": "Left",
+      "base_Left_heel_5_screw": "Left",
+      "base_Left_heel_5_nut": "Left",
+      "base_Left_heel_6_screw": "Left",
+      "base_Left_heel_6_nut": "Left",
+      "base_Left_toe_7_screw": "Left",
+      "base_Left_toe_7_nut": "Left",
+      "base_Left_toe_8_screw": "Left",
+      "base_Left_toe_8_nut": "Left",
+      "base_Right_wing": "rail",
+      "base_Right_heel": "Right",
+      "base_Right_toe": "Right",
+      "base_Right_link": "rail",
+      "base_Hub_9_screw": "rail",
+      "base_Hub_9_nut": "rail",
+      "base_Hub_10_screw": "rail",
+      "base_Hub_10_nut": "rail",
+      "base_Right_wing_11_screw": "rail",
+      "base_Right_wing_11_nut": "rail",
+      "base_Right_wing_12_screw": "rail",
+      "base_Right_wing_12_nut": "rail",
+      "base_Right_join": "Right",
+      "base_Right_heel_13_screw": "Right",
+      "base_Right_heel_13_nut": "Right",
+      "base_Right_heel_14_screw": "Right",
+      "base_Right_heel_14_nut": "Right",
+      "base_Right_toe_15_screw": "Right",
+      "base_Right_toe_15_nut": "Right",
+      "base_Right_toe_16_screw": "Right",
+      "base_Right_toe_16_nut": "Right",
+      "base_Lower": "post",
+      "base_Middle": "post",
+      "base_Upper": "post",
+      "base_Splice_1": "post",
+      "base_Lower_17_screw": "post",
+      "base_Lower_17_nut": "post",
+      "base_Lower_18_screw": "post",
+      "base_Lower_18_nut": "post",
+      "base_Middle_19_screw": "post",
+      "base_Middle_19_nut": "post",
+      "base_Middle_20_screw": "post",
+      "base_Middle_20_nut": "post",
+      "base_Splice_2": "post",
+      "base_Middle_21_screw": "post",
+      "base_Middle_21_nut": "post",
+      "base_Middle_22_screw": "post",
+      "base_Middle_22_nut": "post",
+      "base_Upper_23_screw": "post",
+      "base_Upper_23_nut": "post",
+      "base_Upper_24_screw": "post",
+      "base_Upper_24_nut": "post",
+      "lift_Boom": "arm",
+      "lift_Shoe": "post",
+      "lift_Height_25_screw": "post",
+      "lift_Height_25_nut": "post",
+      "lift_Height_26_screw": "post",
+      "lift_Height_26_nut": "post",
+      "lift_Tray": "arm",
+      "lift_Tray_27_screw": "arm",
+      "lift_Tray_27_nut": "arm",
+      "lift_Tray_28_screw": "arm",
+      "lift_Tray_28_nut": "arm",
+      "lift_Keeper": "arm",
+      "lift_Keeper_29_screw": "arm",
+      "lift_Keeper_29_nut": "arm",
+      "lift_Keeper_30_screw": "arm",
+      "lift_Keeper_30_nut": "arm",
+      "lift_End": "arm",
+      "lift_End_31_screw": "arm",
+      "lift_End_31_nut": "arm",
+      "lift_End_32_screw": "arm",
+      "lift_End_32_nut": "arm",
+      "lift_Side": "arm",
+      "lift_Side_33_screw": "arm",
+      "lift_Side_33_nut": "arm",
+      "lift_Side_34_screw": "arm",
+      "lift_Side_34_nut": "arm"
+    },
+    "matrices": {
+      "rail": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          330.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          304.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "Left": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          239.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          20.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "Right": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          239.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          49.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          640.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "post": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          -12.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          177.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          606.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "arm": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          285.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -340.8
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          277.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "Pack": {
+    "groups": {
+      "base_Hub": "rail",
+      "base_Left_wing": "Left wing",
+      "base_Left_heel": "Left",
+      "base_Left_toe": "Left",
+      "base_Left_join": "Left",
+      "base_Left_heel_1_screw": "Left",
+      "base_Left_heel_1_nut": "Left",
+      "base_Left_heel_2_screw": "Left",
+      "base_Left_heel_2_nut": "Left",
+      "base_Left_toe_3_screw": "Left",
+      "base_Left_toe_3_nut": "Left",
+      "base_Left_toe_4_screw": "Left",
+      "base_Left_toe_4_nut": "Left",
+      "base_Right_wing": "Right wing",
+      "base_Right_heel": "Right",
+      "base_Right_toe": "Right",
+      "base_Right_join": "Right",
+      "base_Right_heel_5_screw": "Right",
+      "base_Right_heel_5_nut": "Right",
+      "base_Right_heel_6_screw": "Right",
+      "base_Right_heel_6_nut": "Right",
+      "base_Right_toe_7_screw": "Right",
+      "base_Right_toe_7_nut": "Right",
+      "base_Right_toe_8_screw": "Right",
+      "base_Right_toe_8_nut": "Right",
+      "base_Lower": "stem",
+      "base_Middle": "post",
+      "base_Upper": "post",
+      "base_Splice_2": "post",
+      "base_Middle_9_screw": "post",
+      "base_Middle_9_nut": "post",
+      "base_Middle_10_screw": "post",
+      "base_Middle_10_nut": "post",
+      "base_Upper_11_screw": "post",
+      "base_Upper_11_nut": "post",
+      "base_Upper_12_screw": "post",
+      "base_Upper_12_nut": "post",
+      "lift_Boom": "arm",
+      "lift_Shoe": "post",
+      "lift_Height_13_screw": "post",
+      "lift_Height_13_nut": "post",
+      "lift_Height_14_screw": "post",
+      "lift_Height_14_nut": "post",
+      "lift_Tray": "arm",
+      "lift_Tray_15_screw": "arm",
+      "lift_Tray_15_nut": "arm",
+      "lift_Tray_16_screw": "arm",
+      "lift_Tray_16_nut": "arm",
+      "lift_Keeper": "arm",
+      "lift_Keeper_17_screw": "arm",
+      "lift_Keeper_17_nut": "arm",
+      "lift_Keeper_18_screw": "arm",
+      "lift_Keeper_18_nut": "arm",
+      "lift_End": "arm",
+      "lift_End_19_screw": "arm",
+      "lift_End_19_nut": "arm",
+      "lift_End_20_screw": "arm",
+      "lift_End_20_nut": "arm",
+      "lift_Side": "arm",
+      "lift_Side_21_screw": "arm",
+      "lift_Side_21_nut": "arm",
+      "lift_Side_22_screw": "arm",
+      "lift_Side_22_nut": "arm"
+    },
+    "matrices": {
+      "rail": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          116.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          49.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          523.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "Left": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          239.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          -290.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "Right": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          239.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          373.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "post": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          -150.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          79.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          382.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "arm": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          285.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -291.8
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          186.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "Left wing": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          330.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          457.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "Right wing": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -101.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          532.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stem": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          220.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          77.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          464.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "Fold": {
+    "groups": {
+      "base_Hub": "rail",
+      "base_Left_wing": "rail",
+      "base_Left_heel": "Left",
+      "base_Left_toe": "Left",
+      "base_Left_heel_1_screw": "rail",
+      "base_Left_heel_1_nut": "rail",
+      "base_Left_heel_2_screw": "rail",
+      "base_Left_heel_2_nut": "rail",
+      "base_Left_link": "rail",
+      "base_Hub_3_screw": "rail",
+      "base_Hub_3_nut": "rail",
+      "base_Hub_4_screw": "rail",
+      "base_Hub_4_nut": "rail",
+      "base_Left_wing_5_screw": "rail",
+      "base_Left_wing_5_nut": "rail",
+      "base_Left_wing_6_screw": "rail",
+      "base_Left_wing_6_nut": "rail",
+      "base_Left_join": "Left",
+      "base_Left_heel_7_screw": "Left",
+      "base_Left_heel_7_nut": "Left",
+      "base_Left_heel_8_screw": "Left",
+      "base_Left_heel_8_nut": "Left",
+      "base_Left_toe_9_screw": "Left",
+      "base_Left_toe_9_nut": "Left",
+      "base_Left_toe_10_screw": "Left",
+      "base_Left_toe_10_nut": "Left",
+      "base_Right_wing": "rail",
+      "base_Right_heel": "Right",
+      "base_Right_toe": "Right",
+      "base_Right_heel_11_screw": "rail",
+      "base_Right_heel_11_nut": "rail",
+      "base_Right_heel_12_screw": "rail",
+      "base_Right_heel_12_nut": "rail",
+      "base_Right_link": "rail",
+      "base_Hub_13_screw": "rail",
+      "base_Hub_13_nut": "rail",
+      "base_Hub_14_screw": "rail",
+      "base_Hub_14_nut": "rail",
+      "base_Right_wing_15_screw": "rail",
+      "base_Right_wing_15_nut": "rail",
+      "base_Right_wing_16_screw": "rail",
+      "base_Right_wing_16_nut": "rail",
+      "base_Right_join": "Right",
+      "base_Right_heel_17_screw": "Right",
+      "base_Right_heel_17_nut": "Right",
+      "base_Right_heel_18_screw": "Right",
+      "base_Right_heel_18_nut": "Right",
+      "base_Right_toe_19_screw": "Right",
+      "base_Right_toe_19_nut": "Right",
+      "base_Right_toe_20_screw": "Right",
+      "base_Right_toe_20_nut": "Right",
+      "base_Lower": "post",
+      "base_Middle": "post",
+      "base_Upper": "post",
+      "base_Hub_21_screw": "rail",
+      "base_Hub_21_nut": "rail",
+      "base_Hub_22_screw": "rail",
+      "base_Hub_22_nut": "rail",
+      "base_Splice_1": "post",
+      "base_Lower_23_screw": "post",
+      "base_Lower_23_nut": "post",
+      "base_Lower_24_screw": "post",
+      "base_Lower_24_nut": "post",
+      "base_Middle_25_screw": "post",
+      "base_Middle_25_nut": "post",
+      "base_Middle_26_screw": "post",
+      "base_Middle_26_nut": "post",
+      "base_Splice_2": "post",
+      "base_Middle_27_screw": "post",
+      "base_Middle_27_nut": "post",
+      "base_Middle_28_screw": "post",
+      "base_Middle_28_nut": "post",
+      "base_Upper_29_screw": "post",
+      "base_Upper_29_nut": "post",
+      "base_Upper_30_screw": "post",
+      "base_Upper_30_nut": "post",
+      "lift_Boom": "arm",
+      "lift_Height_31_screw": "post",
+      "lift_Height_31_nut": "post",
+      "lift_Height_32_screw": "post",
+      "lift_Height_32_nut": "post",
+      "lift_Tray": "arm",
+      "lift_Tray_33_screw": "arm",
+      "lift_Tray_33_nut": "arm",
+      "lift_Tray_34_screw": "arm",
+      "lift_Tray_34_nut": "arm",
+      "lift_Keeper": "arm",
+      "lift_Keeper_35_screw": "arm",
+      "lift_Keeper_35_nut": "arm",
+      "lift_Keeper_36_screw": "arm",
+      "lift_Keeper_36_nut": "arm",
+      "lift_End": "arm",
+      "lift_End_37_screw": "arm",
+      "lift_End_37_nut": "arm",
+      "lift_End_38_screw": "arm",
+      "lift_End_38_nut": "arm",
+      "lift_Side": "arm",
+      "lift_Side_39_screw": "arm",
+      "lift_Side_39_nut": "arm",
+      "lift_Side_40_screw": "arm",
+      "lift_Side_40_nut": "arm"
+    },
+    "matrices": {
+      "Left": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          267.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          -231.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "Right": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          267.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          -231.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "arm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          673.8
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          153.8
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rail": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "post": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  }
+}
