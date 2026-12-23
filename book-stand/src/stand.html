@@ -269,19 +269,66 @@
           gap: 0;
         }
       }
+      #variants {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 4px;
+        border-radius: 14px;
+        background: #f1f4f3;
+        margin: 16px 0 10px;
+      }
+      #variants button {
+        padding: 0 8px;
+      }
+      #storeNotes {
+        display: grid;
+        gap: 15px;
+      }
+      #storedSize {
+        color: var(--teal);
+        font-size: 23px;
+        letter-spacing: -0.7px;
+      }
+      #scan {
+        display: grid;
+        gap: 17px;
+      }
+      #return {
+        border: 1px solid var(--teal);
+        color: var(--teal);
+      }
+      #views button {
+        padding: 0 11px;
+      }
+      @media (max-width: 500px) {
+        #views button {
+          padding: 0 7px;
+        }
+        #views {
+          gap: 0;
+        }
+      }
+      @media (max-width: 365px) {
+        #views button {
+          font-size: 12px;
+          padding: 0 5px;
+        }
+      }
     </style>
   </head>
   <body>
     <main>
       <div id="stage">
         <canvas
-          aria-label="A sliding arm holds a phone above an open book. The base is open at the front."
+          aria-label="An adjustable arm holds a phone above an open book. The base is open at the front."
         ></canvas>
         <div id="views" role="group" aria-label="View">
           <button data-view="stand" aria-pressed="true">Stand</button>
-          <button data-view="lock" aria-pressed="false">Height pin</button>
+          <button data-view="base" aria-pressed="false">Base</button>
+          <button data-view="lock" aria-pressed="false">Arm</button>
           <button data-view="cradle" aria-pressed="false">Cradle</button>
-          <button data-view="camera" aria-pressed="false">Lens view</button>
+          <button data-view="camera" aria-pressed="false">Lens</button>
+          <button data-view="stored" aria-pressed="false">Stored</button>
         </div>
         <div id="distance" hidden></div>
         <div id="hint">Drag to rotate · Scroll or pinch to zoom</div>
@@ -290,96 +337,112 @@
       <aside>
         <header>
           <h1>Book scanning stand</h1>
-          <p>Concept with a sliding arm and ten height settings.</p>
-        </header>
-        <section>
-          <div>
-            <h2>Lens to page</h2>
-            <strong id="gap" aria-live="polite"></strong>
+          <p>P1S · PLA · M4 and M5 flat-head screws</p>
+          <div id="variants" role="group" aria-label="Stand design">
+            <button aria-pressed="true">Shelf</button>
+            <button aria-pressed="false">Pack</button>
+            <button aria-pressed="false">Fold</button>
           </div>
-          <label
-            >Lens above table <output for="stop"></output>
-            <input
-              aria-label="Lens above table"
-              id="stop"
-              type="range"
-              min="12"
-              max="21"
-              step="1"
-              value="17"
-            />
-          </label>
-          <label
-            >Page above table <output for="page"></output>
-            <input
-              aria-label="Page above table"
-              id="page"
-              type="range"
-              min="0.25"
-              max="3"
-              step="0.25"
-              value="2"
-            />
-          </label>
+          <p id="summary">Five sections lift apart. The height setting stays in place.</p>
+        </header>
+        <section hidden id="storeNotes">
+          <h2>Space for storage</h2>
+          <strong id="storedSize"></strong>
+          <p id="storageHelp"></p>
+          <h2>Set up for scanning</h2>
+          <p id="setupHelp"></p>
+          <button id="return">Show assembled stand</button>
         </section>
-        <section>
-          <h2>Open book</h2>
-          <div id="spread">
+        <div id="scan">
+          <section>
+            <div>
+              <h2>Lens to page</h2>
+              <strong id="gap" aria-live="polite"></strong>
+            </div>
             <label
-              >Full width <output for="width"></output>
+              >Lens above table <output for="stop"></output>
               <input
-                aria-label="Full width"
+                aria-label="Lens above table"
+                id="stop"
                 type="range"
-                id="width"
-                min="8"
-                max="19"
-                step=".25"
+                min="12"
+                max="21"
+                step="1"
                 value="17"
               />
             </label>
             <label
-              >Page length <output for="depth"></output>
+              >Page above table <output for="page"></output>
               <input
-                aria-label="Page length"
+                aria-label="Page above table"
+                id="page"
                 type="range"
-                id="depth"
-                min="6"
-                max="12"
-                step=".25"
-                value="11"
+                min="0.25"
+                max="3"
+                step="0.25"
+                value="2"
               />
             </label>
-          </div>
-          <details>
-            <summary>Calibrate the 4:3 lens view</summary>
-            <label
-              >Width visible at 12 in <output for="span"></output>
-              <input
-                aria-label="Width visible at 12 inches"
-                id="span"
-                type="range"
-                min="8"
-                max="24"
-                step=".25"
-                value="16"
-              />
-            </label>
-            <p>
-              The initial 16 in is an example. Set the app to landscape 4:3. Hold the lens 12 in above a
-              ruler. Enter the full width you see. Keep the same lens and zoom.
-            </p>
-          </details>
-        </section>
-        <section>
-          <div id="estimate" aria-live="polite">
-            <p id="frame"></p>
-            <p id="feedback"></p>
-          </div>
-          <div>
-            <p>Allow 15 in above the page and ½ in of image space around the book.</p>
-            <button id="apply"></button>
-          </div>
-        </section>
+          </section>
+          <section>
+            <h2>Open book</h2>
+            <div id="spread">
+              <label
+                >Full width <output for="width"></output>
+                <input
+                  aria-label="Full width"
+                  type="range"
+                  id="width"
+                  min="8"
+                  max="19"
+                  step=".25"
+                  value="17"
+                />
+              </label>
+              <label
+                >Page length <output for="depth"></output>
+                <input
+                  aria-label="Page length"
+                  type="range"
+                  id="depth"
+                  min="6"
+                  max="12"
+                  step=".25"
+                  value="11"
+                />
+              </label>
+            </div>
+            <details>
+              <summary>Calibrate the 4:3 lens view</summary>
+              <label
+                >Width visible at 12 in <output for="span"></output>
+                <input
+                  aria-label="Width visible at 12 inches"
+                  id="span"
+                  type="range"
+                  min="8"
+                  max="24"
+                  step=".25"
+                  value="16"
+                />
+              </label>
+              <p>
+                The initial 16 in is an example. Set the app to landscape 4:3. Hold the lens 12 in above
+                a ruler. Enter the full width you see. Keep the same lens and zoom.
+              </p>
+            </details>
+          </section>
+          <section>
+            <div id="estimate" aria-live="polite">
+              <p id="frame"></p>
+              <p id="feedback"></p>
+            </div>
+            <div>
+              <p>Allow 15 in above the page and ½ in of image space around the book.</p>
+              <button id="apply"></button>
+            </div>
+          </section>
+        </div>
       </aside>
     </main>
     <!-- code -->

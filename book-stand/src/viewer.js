@@ -3,7 +3,43 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { makeBook } from './book.js'
 import { framing } from './fit.js'
-import model from '../stand.glb'
+import Shelf from '../Shelf.glb'
+import Pack from '../Pack.glb'
+import Fold from '../Fold.glb'
+import poses from '../poses.json'
+
+const designs = {
+  Shelf: {
+    model: Shelf,
+    summary: 'Five sections lift apart. The height setting stays in place.',
+    size: '660 × 382 × 137 mm',
+    storage:
+      'Allow about 26 × 15 × 5.4 inches. Keep the tray on the arm. Stack the feet and lay the post on top.',
+    setup:
+      'Slide the feet into the rail. Lower the post into the socket. Slip the arm over the orange shoe.',
+    frame: [[330, 60, 185], [0.39, 0.93, 1], 845, 540],
+  },
+  Pack: {
+    model: Pack,
+    summary: 'Eight sections lift apart. The longest is 411 mm.',
+    size: '430 × 308 × 170 mm',
+    storage:
+      'Allow about 17 × 12.1 × 6.7 inches plus padding. Check the opening and usable depth of your bag.',
+    setup:
+      'Join the wings to the hub. Fit the feet. Insert the lower post and the upper post. Slide the arm onto the shoe.',
+    frame: [[215, 78, 151], [0.49, 0.85, 1], 614, 440],
+  },
+  Fold: {
+    model: Fold,
+    summary: 'One connected frame. Use hex keys to loosen the pivots.',
+    size: '662 × 786 × 121 mm',
+    storage:
+      'About 26.1 × 31 × 4.8 inches upright at the 17-inch setting. Support the frame in a slot or lay it flat. The pivots have no latch.',
+    setup:
+      'Support the frame. Swing both feet forward. Tighten the hinge screws. Lower the empty arm to the end of its slot. Tighten both M5 screws.',
+    frame: [[0, 390, -245], [0.55, 0.31, 1], 790, 935],
+  },
+}
 
 const $ = (selector) => document.querySelector(selector)
 const inputs = [...document.querySelectorAll('input')]
@@ -44,7 +80,7 @@ $('#apply').onclick = () => {
 update()
 
 function postScale() {
-  // The moving collar covers the pin hole. Read the scale at its bottom edge.
+  // The upper of the two arm screws sets the nominal lens height.
   const strip = document.createElement('canvas')
   strip.width = 180
   strip.height = 2540
@@ -63,7 +99,7 @@ function postScale() {
     new T.PlaneGeometry(18, 254),
     new T.MeshBasicMaterial({ map, transparent: true }),
   )
-  scale.position.set(82, 21 * inch - 69 + 2.5 - 127, -247.4)
+  scale.position.set(60, 21 * inch - 18 + 2.5 - 127, -223.9)
   return scale
 }
 
@@ -107,15 +143,34 @@ async function start() {
   ground.receiveShadow = true
   scene.add(ground)
 
-  const buffer = Uint8Array.from(atob(model), (c) => c.charCodeAt(0)).buffer
-  const stand = (await new GLTFLoader().parseAsync(buffer, '')).scene
-  const moving = new T.Group()
-  scene.add(stand, moving, postScale())
-  stand.scale.setScalar(1000)
-  moving.scale.setScalar(1000)
-  for (const obj of stand.children.slice()) {
-    if (obj.name.startsWith('lift_') || obj.name.startsWith('phone_')) moving.add(obj)
+  let version = 'Shelf'
+  const assemblies = {}
+  const scale = postScale()
+  scene.add(scale)
+  for (const [name, design] of Object.entries(designs)) {
+    const buffer = Uint8Array.from(atob(design.model), (c) => c.charCodeAt(0)).buffer
+    const stand = (await new GLTFLoader().parseAsync(buffer, '')).scene
+    const moving = new T.Group()
+    const stored = new T.Group()
+    for (const obj of stand.children.slice()) {
+      if (!obj.name.startsWith('phone_')) {
+        const group = poses[name].groups[obj.name]
+        const matrix = new T.Matrix4().set(...poses[name].matrices[group].flat())
+        for (const i of [12, 13, 14]) matrix.elements[i] /= 1000
+        const part = obj.clone()
+        part.applyMatrix4(matrix)
+        stored.add(part)
+      }
+      if (obj.name.startsWith('lift_') || obj.name.startsWith('phone_')) moving.add(obj)
+    }
+    for (const object of [stand, moving, stored]) {
+      object.visible = false
+      object.scale.setScalar(1000)
+      scene.add(object)
+    }
+    assemblies[name] = { stand, moving, stored }
   }
+  let { stand, moving, stored } = assemblies[version]
   scene.traverse((obj) => {
     if (obj.isMesh && obj !== ground) {
       obj.castShadow = obj.receiveShadow = true
@@ -163,8 +218,10 @@ async function start() {
   moving.add(shutter)
   const descriptions = {
     stand: 'Drag to rotate · Scroll or pinch to zoom',
-    lock: 'Support the empty arm before pulling the lower pin.',
-    cradle: 'The corner stop leaves the lenses clear.',
+    base: 'The feet lift straight out of the rail.',
+    lock: 'Slide the arm down over the shoe. Skip one hole between its screws.',
+    cradle: 'Swing the bar to the right. Keep the stops clear of the buttons.',
+    stored: 'Storage layout · Remove the phone first',
     camera: 'Estimated 4:3 frame · Check your lens calibration',
   }
   let view = 'stand'
@@ -206,12 +263,30 @@ async function start() {
       h = canvas.clientHeight
     const height = settings.stop * inch
     const views = {
-      stand: [[0, 302, -65], [0.64, 0.54, 1], 836, 858],
-      lock: [[82, height - 20, -245], [-1, 0.42, 0.6], 251, 230],
-      cradle: [[62, height - 10, 11], [-0.53, -0.68, 1], 264, 224],
+      stored: designs[version].frame,
+      stand: [[0, 258, -69], [0.65, 0.54, 1], 836, 774],
+      base: [[0, 25, -62], [0.08, 1, 0.49], 795, 645],
+      lock: [[82, height - 38, -230], [1, 0.22, 0.37], 285, 234],
+      cradle: [[72, height + 6, 8], [0.32, 1.15, 0.67], 318, 297],
     }
     controls.enabled = view !== 'camera'
     measure.visible = view === 'stand'
+    stored.visible = view === 'stored'
+    stand.visible = scale.visible = !stored.visible
+    book.visible = moving.visible = view !== 'base' && !stored.visible
+    $('#scan').hidden = stored.visible
+    $('#storeNotes').hidden = !stored.visible
+    const details = designs[version]
+    $('#summary').textContent = details.summary
+    $('#storedSize').textContent = details.size
+    $('#storageHelp').textContent = details.storage
+    $('#setupHelp').textContent = details.setup
+    hint.textContent =
+      version === 'Fold' && view === 'lock'
+        ? 'Use adjacent holes. Support the tray before loosening either screw.'
+        : version === 'Fold' && view === 'base'
+          ? 'The two feet pivot up. Tighten both screws at each hinge.'
+          : descriptions[view]
     screen.visible = view !== 'camera'
     ground.visible = view !== 'cradle'
     if (view !== 'camera') {
@@ -253,6 +328,8 @@ async function start() {
     lens.lookAt(bottom)
     lens.fov = (2 * Math.atan((span * 0.75) / 24) * 180) / Math.PI
     lens.updateProjectionMatrix()
+    stored.visible = false
+    book.visible = moving.visible = ground.visible = stand.visible = scale.visible = true
     screen.visible = measure.visible = false
     scene.background.set(0xd1d9d6)
     renderer.setRenderTarget(preview)
@@ -261,13 +338,29 @@ async function start() {
     scene.background.set(0xf1f3f1)
     layout(false)
   }
+  $('#return').onclick = () => $('[data-view=stand]').click()
+  for (const button of document.querySelectorAll('#variants button')) {
+    button.onclick = () => {
+      stand.visible = moving.visible = stored.visible = false
+      version = button.textContent
+      const next = assemblies[version]
+      stand = next.stand
+      moving = next.moving
+      stored = next.stored
+      moving.add(screen, shutter)
+      for (const other of button.parentElement.children) {
+        other.setAttribute('aria-pressed', String(other === button))
+      }
+      updateScene()
+      layout(true)
+    }
+  }
   for (const button of document.querySelectorAll('#views button')) {
     button.onclick = () => {
       view = button.dataset.view
       for (const other of button.parentElement.children) {
         other.setAttribute('aria-pressed', String(other === button))
       }
-      hint.textContent = descriptions[view]
       layout(true)
     }
   }
@@ -283,6 +376,6 @@ async function start() {
 start().catch((error) => {
   console.error(error)
   $('#fallback').hidden = false
-  $('#views').hidden = true
+  $('#views').hidden = $('#variants').hidden = true
   $('#hint').hidden = true
 })
