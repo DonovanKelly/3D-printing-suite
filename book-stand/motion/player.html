@@ -1,0 +1,123 @@
+<div id="compare-scanner-joints">
+  <style>
+    #compare-scanner-joints {
+      container-type: inline-size;
+      display: grid;
+      gap: 14px;
+    }
+    #compare-scanner-joints .joint-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+    #compare-scanner-joints .joint-main {
+      background: color-mix(in srgb, var(--viz-series-1) 4%, var(--background));
+      border-radius: 14px;
+    }
+    #compare-scanner-joints canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    #compare-scanner-joints .joint-extra {
+      display: grid;
+      gap: 12px;
+    }
+    #compare-scanner-joints .joint-extra canvas {
+      background: var(--muted);
+      border-radius: 10px;
+    }
+    #compare-scanner-joints .joint-heading {
+      display: grid;
+      align-content: start;
+      gap: 6px;
+      min-height: 138px;
+    }
+    #compare-scanner-joints .joint-actions {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+    #compare-scanner-joints .joint-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    #compare-scanner-joints .joint-caption span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #compare-scanner-joints .joint-caption i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--viz-series-2);
+    }
+    @container (max-width: 575px) {
+      #compare-scanner-joints .joint-stage {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      #compare-scanner-joints .joint-extra {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        align-items: center;
+      }
+      #compare-scanner-joints .joint-heading {
+        min-height: 156px;
+      }
+    }
+  </style>
+  <div class="viz-controls" role="group" aria-label="Scanner design">
+    <button type="button" class="btn" aria-pressed="true" data-design="Shelf">Shelf</button>
+    <button type="button" class="btn" aria-pressed="false" data-design="Pack">Pack</button>
+    <button type="button" class="btn" aria-pressed="false" data-design="Fold">Fold</button>
+  </div>
+  <div class="joint-stage">
+    <div class="joint-main">
+      <canvas
+        width="1040"
+        height="876"
+        aria-label="View of the whole stand at the 17-inch setting"
+      ></canvas>
+    </div>
+    <div class="joint-extra">
+      <div class="joint-heading" aria-live="polite">
+        <div class="text-small text-muted" data-step></div>
+        <h3 data-title></h3>
+        <p data-detail></p>
+      </div>
+      <div>
+        <canvas width="486" height="316" aria-label="View of the joint"></canvas>
+        <div class="joint-caption text-small">
+          <span data-joint></span>
+          <span data-active><i></i>Moving part</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="joint-actions">
+    <button type="button" class="btn btn-primary" data-toggle disabled>Play</button>
+    <label class="form-label">
+      <span class="joint-caption text-small">
+        <span data-summary></span>
+        <output class="tabular-nums" data-time></output>
+      </span>
+      <input
+        type="range"
+        class="form-range"
+        min="0"
+        max="100"
+        step="0.01"
+        value="0"
+        aria-label="Playback position"
+        disabled
+      />
+    </label>
+  </div>
+</div>
+<!-- player -->

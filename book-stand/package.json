@@ -3,10 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.js",
+    "build": "node build.js && node motion/build.js",
+    "films": "node motion/film.js",
     "test": "node --test"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "0.1.80",
     "esbuild": "0.28.2",
     "three": "0.180.0"
   }

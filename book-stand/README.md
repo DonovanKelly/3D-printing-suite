@@ -4,6 +4,16 @@
 The height shoe stays on the post. Both phone stops stay on the tray.
 Use Pack for a shorter bag or Fold to keep the frame in one piece.
 
+Open [the assembly replay](Replay.html) in a local browser to watch each stand
+come apart and go back together. Select a design. Pause or drag the slider
+to inspect a joint. The middle of the replay shows the storage layout.
+
+The replay starts after you remove the phone and book at the 17-inch setting.
+Shelf has four lift-off steps. Pack has seven. Fold has three hinges.
+Support each hinge while you loosen and retighten both screws. The animation
+illustrates the order of the moves. It does not measure setup time or specify
+how far to turn a screw.
+
 Open [the offline viewer](index.html) in a local browser. Select **Stored**.
 Switch between **Shelf**, **Pack** and **Fold** to compare them.
 The [assembly guide](Fit%20and%20assembly.pdf) includes a full-size phone
@@ -155,6 +165,12 @@ npm run build
 python guide.py
 python package.py
 ```
+
+The build also creates `Replay.html` from the three GLB models and `poses.json`.
+The archive includes this offline replay. To export the three MP4 videos
+separately, run `npm run films` with FFmpeg and its libx264 encoder available.
+Set `FFMPEG` to the path of the executable if necessary. The renderer uses
+DejaVu Sans. The videos go into `motion/`.
 
 The CAD uses mm. The GLB files use meters. The viewer embeds all three models.
 The guide uses the saved viewer captures in `views/`. Refresh those images

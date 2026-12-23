@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 HERE = Path(__file__).resolve().parent
-FILES = ["README.md", "Fit and assembly.pdf", "stand.png", "index.html"]
+FILES = ["README.md", "Fit and assembly.pdf", "stand.png", "index.html", "Replay.html"]
 for version in ("Shelf", "Pack", "Fold"):
     FILES.append(version + ".glb")
     for tag in ("00-Fit", "01-Tray", "02-Arm", "03-Post", "04-Base", "05-Feet"):

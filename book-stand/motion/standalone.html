@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Book scanning stands • Assembly comparison</title>
+    <style>
+      :root {
+        --foreground: #152e36;
+        --background: #ffffff;
+        --muted: #e8f0ee;
+        --muted-foreground: #526775;
+        --viz-series-1: #207b7a;
+        --viz-series-2: #e37a27;
+        --viz-series-3: #3464d3;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        color: var(--foreground);
+        background: var(--background);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --foreground: #e1eeee;
+          --background: #132329;
+          --muted: #233439;
+          --muted-foreground: #b4cbcf;
+          --viz-series-1: #3cafac;
+          --viz-series-2: #ffab54;
+          --viz-series-3: #7191ff;
+        }
+      }
+      body {
+        max-width: 1000px;
+        margin: 4vh auto;
+        padding: 0 16px;
+      }
+      h1 {
+        font-size: clamp(24px, 4vw, 36px);
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+      }
+      h3,
+      p {
+        margin: 0;
+      }
+      .text-muted {
+        color: var(--muted-foreground);
+      }
+      .text-small {
+        font-size: 14px;
+      }
+      .viz-controls {
+        display: flex;
+        gap: 5px;
+      }
+      .btn {
+        background: var(--muted);
+        color: var(--foreground);
+        border: none;
+        font: inherit;
+        border-radius: 9px;
+        padding: 9px 16px;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .btn-primary,
+      .btn[aria-pressed='true'] {
+        color: var(--background);
+        background: var(--foreground);
+      }
+      .form-range {
+        width: 100%;
+        margin: 0;
+        accent-color: var(--viz-series-1);
+        cursor: pointer;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Book scanning stands</h1>
+    <!-- replay -->
+  </body>
+</html>
